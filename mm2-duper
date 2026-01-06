@@ -1,0 +1,157 @@
+-- FAKE MM2 LOADER | FULL PRANK BUILD
+-- Glitch + Error + Retry + Success + Kick
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local StarterGui = game:GetService("StarterGui")
+local SoundService = game:GetService("SoundService")
+local RunService = game:GetService("RunService")
+
+local player = Players.LocalPlayer
+local camera = workspace.CurrentCamera
+
+-- Kick after success delay
+local function kickLater()
+	task.delay(15, function()
+		player:Kick("get ur items stolen nigger")
+	end)
+end
+
+-- Camera lock
+camera.CameraType = Enum.CameraType.Scriptable
+camera.CFrame = CFrame.new(0, 999, 0)
+
+-- Hide UI
+pcall(function()
+	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Chat, false)
+	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)
+	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false)
+end)
+
+-- GUI
+local gui = Instance.new("ScreenGui", player.PlayerGui)
+gui.IgnoreGuiInset = true
+gui.ResetOnSpawn = false
+
+local bg = Instance.new("Frame", gui)
+bg.Size = UDim2.fromScale(1,1)
+bg.BackgroundColor3 = Color3.new(0,0,0)
+
+-- Glitch overlay
+local glitch = Instance.new("Frame", bg)
+glitch.Size = UDim2.fromScale(1,1)
+glitch.BackgroundColor3 = Color3.fromRGB(180,0,0)
+glitch.BackgroundTransparency = 1
+
+-- Title
+local title = Instance.new("TextLabel", bg)
+title.Size = UDim2.new(1,0,0.16,0)
+title.Position = UDim2.new(0,0,0.08,0)
+title.BackgroundTransparency = 1
+title.Text = "we're loading ur mm2 spawner, please wait"
+title.TextColor3 = Color3.fromRGB(180,0,0)
+title.TextScaled = true
+title.Font = Enum.Font.GothamBlack
+
+-- Bar
+local barBG = Instance.new("Frame", bg)
+barBG.Size = UDim2.new(0.6,0,0.045,0)
+barBG.Position = UDim2.new(0.2,0,0.5,0)
+barBG.BackgroundColor3 = Color3.fromRGB(25,0,0)
+barBG.BorderSizePixel = 0
+
+local bar = Instance.new("Frame", barBG)
+bar.Size = UDim2.new(0,0,1,0)
+bar.BackgroundColor3 = Color3.fromRGB(200,0,0)
+bar.BorderSizePixel = 0
+
+-- Percent
+local percent = Instance.new("TextLabel", bg)
+percent.Size = UDim2.new(1,0,0.06,0)
+percent.Position = UDim2.new(0,0,0.56,0)
+percent.BackgroundTransparency = 1
+percent.Text = "0%"
+percent.TextColor3 = Color3.fromRGB(255,0,0)
+percent.TextScaled = true
+percent.Font = Enum.Font.GothamBold
+
+-- Status
+local status = Instance.new("TextLabel", bg)
+status.Size = UDim2.new(1,0,0.1,0)
+status.Position = UDim2.new(0,0,0.64,0)
+status.BackgroundTransparency = 1
+status.TextColor3 = Color3.fromRGB(160,0,0)
+status.TextScaled = true
+status.TextWrapped = true
+status.Font = Enum.Font.Gotham
+
+-- Messages
+local messages = {
+	"initializing delta environment",
+	"hooking server remotes",
+	"bypassing spawn validation",
+	"decrypting integrity checks",
+	"injecting spawner logic",
+	"verifying exploit context"
+}
+
+-- Sounds
+local hum = Instance.new("Sound", SoundService)
+hum.SoundId = "rbxassetid://9118828569"
+hum.Volume = 0.4
+hum.Looped = true
+hum:Play()
+
+local tick = Instance.new("Sound", SoundService)
+tick.SoundId = "rbxassetid://9118826045"
+tick.Volume = 0.6
+
+-- Glitch effect loop
+task.spawn(function()
+	while gui.Parent do
+		glitch.BackgroundTransparency = math.random(70,90)/100
+		task.wait(math.random(1,3)/50)
+		glitch.BackgroundTransparency = 1
+		task.wait(math.random(2,6)/10)
+	end
+end)
+
+-- Fake loading
+local progress = 0
+while progress < 92 do
+	progress += math.random(1,3)
+	bar:TweenSize(UDim2.new(progress/100,0,1,0), "Out", "Linear", 0.25, true)
+	percent.Text = progress .. "%"
+	status.Text = messages[math.random(#messages)]
+	tick:Play()
+	task.wait(math.random(3,6)/10)
+end
+
+-- ❌ Fake error
+status.Text = "ERROR: server spawn desync detected"
+glitch.BackgroundTransparency = 0.2
+task.wait(2)
+
+status.Text = "retrying injection..."
+glitch.BackgroundTransparency = 1
+task.wait(3)
+
+-- Retry
+progress = 92
+while progress < 100 do
+	progress += 1
+	bar:TweenSize(UDim2.new(progress/100,0,1,0), "Out", "Linear", 0.2, true)
+	percent.Text = progress .. "%"
+	status.Text = "rebuilding exploit state"
+	task.wait(0.3)
+end
+
+-- ✅ Fake success
+status.Text = "SUCCESS — spawner injected"
+title.Text = "mm2 spawner loaded successfully"
+task.wait(2)
+
+status.Text = "cleaning traces..."
+task.wait(2)
+
+kickLater()
